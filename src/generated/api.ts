@@ -4250,6 +4250,22 @@ export interface components {
             bcdPath?: string;
             inputPath: string;
         } | {
+            /** @enum {unknown} */
+            action: "reg-list" | "reg-create-key" | "reg-delete-key";
+            diskId: string;
+            key: string;
+        } | {
+            /** @constant */
+            action: "reg-delete-value";
+            diskId: string;
+            key: string;
+            name: string;
+        } | {
+            /** @constant */
+            action: "catalog-install-package";
+            diskId: string;
+            updateId: string;
+        } | {
             /** @constant */
             action: "set-registry";
             diskId: string;
@@ -4329,6 +4345,7 @@ export interface components {
             editionId: string;
             displayVersion: string;
             productName: string;
+            architecture?: string;
             drivers: components["schemas"]["WindowsDriverEntry"][];
             bcdObjects: components["schemas"]["WindowsBcdEntry"][];
             partitionTable?: components["schemas"]["WindowsPartitionTable"];
@@ -4480,7 +4497,7 @@ export interface components {
         };
         WindowsOperationResult: {
             /** @enum {string} */
-            action: "inspect-source" | "uup-options" | "uup-updates" | "uup-variants" | "uup-build" | "build-disk" | "catalog-search" | "catalog-files" | "catalog-download" | "catalog-install-driver" | "inspect-disk" | "remove-driver" | "bcd-deletevalue" | "bcd-default" | "bcd-timeout" | "bcd-copy" | "bcd-add-entry" | "bcd-delete" | "inspect-bcd" | "driver-info" | "list-capabilities" | "list-disk-files" | "remove-capability" | "add-driver" | "add-certificate" | "bcd-set" | "set-unattend" | "reset-specialize" | "plan-disk" | "verify-disk" | "uup-servicing-plan" | "list-features" | "feature-info" | "enable-feature" | "disable-feature" | "list-packages" | "package-info" | "add-package" | "remove-package" | "capability-info" | "add-capability" | "list-appx" | "add-appx" | "remove-appx" | "optimize-appx" | "set-appx-data-file" | "set-nonremovable-app" | "export-driver" | "add-root-device" | "get-system-state" | "set-intl" | "set-edition" | "set-reserved-storage" | "component-maintenance" | "bcd-displayorder" | "bcd-export" | "bcd-import" | "set-registry" | "apply-unattend" | "get-default-associations" | "import-default-associations" | "remove-default-associations";
+            action: "inspect-source" | "uup-options" | "uup-updates" | "uup-variants" | "uup-build" | "build-disk" | "catalog-search" | "catalog-files" | "catalog-download" | "catalog-install-driver" | "inspect-disk" | "remove-driver" | "bcd-deletevalue" | "bcd-default" | "bcd-timeout" | "bcd-copy" | "bcd-add-entry" | "bcd-delete" | "inspect-bcd" | "driver-info" | "list-capabilities" | "list-disk-files" | "remove-capability" | "add-driver" | "add-certificate" | "bcd-set" | "set-unattend" | "reset-specialize" | "plan-disk" | "verify-disk" | "uup-servicing-plan" | "list-features" | "feature-info" | "enable-feature" | "disable-feature" | "list-packages" | "package-info" | "add-package" | "remove-package" | "capability-info" | "add-capability" | "list-appx" | "add-appx" | "remove-appx" | "optimize-appx" | "set-appx-data-file" | "set-nonremovable-app" | "export-driver" | "add-root-device" | "get-system-state" | "set-intl" | "set-edition" | "set-reserved-storage" | "component-maintenance" | "bcd-displayorder" | "bcd-export" | "bcd-import" | "reg-list" | "reg-create-key" | "reg-delete-key" | "reg-delete-value" | "catalog-install-package" | "set-registry" | "apply-unattend" | "get-default-associations" | "import-default-associations" | "remove-default-associations";
             message?: string | null;
             diskId?: string | null;
             bcdPath?: string | null;
