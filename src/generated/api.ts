@@ -3911,11 +3911,12 @@ export interface components {
             language: string;
             edition: string;
             /** @enum {string} */
-            outputKind: "disk" | "iso";
+            outputKind: "disk" | "qcow2" | "raw" | "vhd" | "vhdx" | "iso" | "wim" | "esd";
             outputPath: string;
             sizeMib?: number;
             /** @enum {integer} */
             sectorSize?: 512 | 4096;
+            dataOnly?: boolean;
             integrateUpdates?: boolean;
             unattendPath?: string;
             unattendXml?: string;
@@ -3931,9 +3932,9 @@ export interface components {
             sourcePath: string;
             index: number;
             outputPath: string;
-            sizeMib: number;
+            sizeMib?: number;
             /** @enum {string} */
-            format: "qcow2" | "raw";
+            format: "qcow2" | "raw" | "vhd" | "vhdx" | "wim" | "esd" | "iso";
             /** @enum {integer} */
             sectorSize?: 512 | 4096;
             unattendPath?: string;
@@ -4046,6 +4047,53 @@ export interface components {
             /** @enum {string} */
             partition?: "windows" | "esp";
             path?: string;
+            query?: string;
+        } | {
+            /** @constant */
+            action: "disk-fs-read";
+            diskId: string;
+            /** @enum {string} */
+            partition?: "windows" | "esp";
+            path: string;
+            maxBytes?: number;
+        } | {
+            /** @constant */
+            action: "disk-fs-extract";
+            diskId: string;
+            /** @enum {string} */
+            partition?: "windows" | "esp";
+            path: string;
+            outputPath: string;
+        } | {
+            /** @constant */
+            action: "disk-fs-write";
+            diskId: string;
+            /** @enum {string} */
+            partition?: "windows" | "esp";
+            path: string;
+            sourcePath: string;
+        } | {
+            /** @constant */
+            action: "disk-fs-mkdir";
+            diskId: string;
+            /** @enum {string} */
+            partition?: "windows" | "esp";
+            path: string;
+        } | {
+            /** @constant */
+            action: "disk-fs-delete";
+            diskId: string;
+            /** @enum {string} */
+            partition?: "windows" | "esp";
+            path: string;
+        } | {
+            /** @constant */
+            action: "disk-fs-rename";
+            diskId: string;
+            /** @enum {string} */
+            partition?: "windows" | "esp";
+            path: string;
+            newPath: string;
         } | {
             /** @constant */
             action: "remove-capability";
@@ -4497,7 +4545,7 @@ export interface components {
         };
         WindowsOperationResult: {
             /** @enum {string} */
-            action: "inspect-source" | "uup-options" | "uup-updates" | "uup-variants" | "uup-build" | "build-disk" | "catalog-search" | "catalog-files" | "catalog-download" | "catalog-install-driver" | "inspect-disk" | "remove-driver" | "bcd-deletevalue" | "bcd-default" | "bcd-timeout" | "bcd-copy" | "bcd-add-entry" | "bcd-delete" | "inspect-bcd" | "driver-info" | "list-capabilities" | "list-disk-files" | "remove-capability" | "add-driver" | "add-certificate" | "bcd-set" | "set-unattend" | "reset-specialize" | "plan-disk" | "verify-disk" | "uup-servicing-plan" | "list-features" | "feature-info" | "enable-feature" | "disable-feature" | "list-packages" | "package-info" | "add-package" | "remove-package" | "capability-info" | "add-capability" | "list-appx" | "add-appx" | "remove-appx" | "optimize-appx" | "set-appx-data-file" | "set-nonremovable-app" | "export-driver" | "add-root-device" | "get-system-state" | "set-intl" | "set-edition" | "set-reserved-storage" | "component-maintenance" | "bcd-displayorder" | "bcd-export" | "bcd-import" | "reg-list" | "reg-create-key" | "reg-delete-key" | "reg-delete-value" | "catalog-install-package" | "set-registry" | "apply-unattend" | "get-default-associations" | "import-default-associations" | "remove-default-associations";
+            action: "inspect-source" | "uup-options" | "uup-updates" | "uup-variants" | "uup-build" | "build-disk" | "catalog-search" | "catalog-files" | "catalog-download" | "catalog-install-driver" | "inspect-disk" | "remove-driver" | "bcd-deletevalue" | "bcd-default" | "bcd-timeout" | "bcd-copy" | "bcd-add-entry" | "bcd-delete" | "inspect-bcd" | "driver-info" | "list-capabilities" | "list-disk-files" | "disk-fs-read" | "disk-fs-extract" | "disk-fs-write" | "disk-fs-mkdir" | "disk-fs-delete" | "disk-fs-rename" | "remove-capability" | "add-driver" | "add-certificate" | "bcd-set" | "set-unattend" | "reset-specialize" | "plan-disk" | "verify-disk" | "uup-servicing-plan" | "list-features" | "feature-info" | "enable-feature" | "disable-feature" | "list-packages" | "package-info" | "add-package" | "remove-package" | "capability-info" | "add-capability" | "list-appx" | "add-appx" | "remove-appx" | "optimize-appx" | "set-appx-data-file" | "set-nonremovable-app" | "export-driver" | "add-root-device" | "get-system-state" | "set-intl" | "set-edition" | "set-reserved-storage" | "component-maintenance" | "bcd-displayorder" | "bcd-export" | "bcd-import" | "reg-list" | "reg-create-key" | "reg-delete-key" | "reg-delete-value" | "catalog-install-package" | "set-registry" | "apply-unattend" | "get-default-associations" | "import-default-associations" | "remove-default-associations";
             message?: string | null;
             diskId?: string | null;
             bcdPath?: string | null;
